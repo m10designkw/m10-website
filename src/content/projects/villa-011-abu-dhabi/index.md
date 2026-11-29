@@ -16,10 +16,13 @@ cover: ./villa-011-abu-dhabi-01-2000.webp
 cover_alt_ar: "فيلا كلاسيكية بجناحين وقت الغروب"
 cover_alt_en: "Classic two-wing villa at dusk"
 gallery:
-  - file: ./villa-011-abu-dhabi-02-1200.webp
+  - file: ./villa-011-abu-dhabi-02-2000.webp
+    alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+    alt_en: "The villa at blue hour with facade and window lighting"
+  - file: ./villa-011-abu-dhabi-03-1200.webp
     alt_ar: "الواجهة الأمامية مع النخيل"
     alt_en: "Front elevation with palm trees"
-  - file: ./villa-011-abu-dhabi-03-1200.webp
+  - file: ./villa-011-abu-dhabi-04-1200.webp
     alt_ar: "الفيلا من زاوية الشارع"
     alt_en: "The villa seen from the street corner"
 featured: false

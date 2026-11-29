@@ -17,11 +17,11 @@ cover_alt_ar: "فيلا حديثة بلون بيج وكتل بارزة"
 cover_alt_en: "Beige modern villa with cantilevered volumes"
 gallery:
   - file: ./villa-034-al-masayel-02-2000.webp
+    alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+    alt_en: "The villa at blue hour with facade and window lighting"
+  - file: ./villa-034-al-masayel-03-2000.webp
     alt_ar: "زاوية الفيلا من الشارع"
     alt_en: "Corner view from the street"
-  - file: ./villa-034-al-masayel-03-2000.webp
-    alt_ar: "الفيلا وقت الغروب مع الإضاءة"
-    alt_en: "The villa at dusk with lighting"
 featured: false
 order: 140
 client_consent: true

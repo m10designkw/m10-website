@@ -17,9 +17,12 @@ cover_alt_ar: "واجهة فيلا كلاسيكية بيضاء على زاوية
 cover_alt_en: "White classic corner villa with a front garden"
 gallery:
   - file: ./villa-003-west-abdullah-al-mubarak-02-2000.webp
+    alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+    alt_en: "The villa at blue hour with facade and window lighting"
+  - file: ./villa-003-west-abdullah-al-mubarak-03-2000.webp
     alt_ar: "الفيلا ليلاً مع إضاءة الواجهة"
     alt_en: "The villa at night with facade lighting"
-  - file: ./villa-003-west-abdullah-al-mubarak-03-2000.webp
+  - file: ./villa-003-west-abdullah-al-mubarak-04-2000.webp
     alt_ar: "الواجهة الأمامية مع الشرفات المزروعة"
     alt_en: "Front elevation with planted terraces"
 featured: false

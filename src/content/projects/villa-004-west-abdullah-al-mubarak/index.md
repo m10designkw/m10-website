@@ -17,6 +17,9 @@ cover_alt_ar: "فيلا حديثة بكتل رمادية داكنة وبيضاء
 cover_alt_en: "Modern villa in dark grey and white volumes with a flowering tree"
 gallery:
   - file: ./villa-004-west-abdullah-al-mubarak-02-1200.webp
+    alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+    alt_en: "The villa at blue hour with facade and window lighting"
+  - file: ./villa-004-west-abdullah-al-mubarak-03-1200.webp
     alt_ar: "الفيلا ليلاً مع إضاءة النوافذ"
     alt_en: "The villa at night with lit windows"
 featured: false

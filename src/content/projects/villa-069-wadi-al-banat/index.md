@@ -12,17 +12,20 @@ year:
 status:
 plot_m2: 900
 floors:
-cover: ./villa-069-wadi-al-banat-01-1200.webp
+cover: ./villa-069-wadi-al-banat-01-2000.webp
 cover_alt_ar: "فيلا حديثة بيضاء وخشبية مع حديقة ونخيل"
 cover_alt_en: "White and timber modern villa with garden and palms"
 gallery:
-  - file: ./villa-069-wadi-al-banat-02-1200.webp
+  - file: ./villa-069-wadi-al-banat-02-2000.webp
+    alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+    alt_en: "The villa at blue hour with facade and window lighting"
+  - file: ./villa-069-wadi-al-banat-03-1200.webp
     alt_ar: "زاوية الفيلا مع المدخل"
     alt_en: "Corner view with the entrance"
-  - file: ./villa-069-wadi-al-banat-03-1200.webp
+  - file: ./villa-069-wadi-al-banat-04-1200.webp
     alt_ar: "الواجهة الجانبية"
     alt_en: "Side facade"
-  - file: ./villa-069-wadi-al-banat-04-1200.webp
+  - file: ./villa-069-wadi-al-banat-05-1200.webp
     alt_ar: "الفيلا ليلاً"
     alt_en: "The villa at night"
 featured: false

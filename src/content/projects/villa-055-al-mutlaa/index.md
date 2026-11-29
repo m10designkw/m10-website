@@ -15,7 +15,10 @@ floors:
 cover: ./villa-055-al-mutlaa-01-2000.webp
 cover_alt_ar: "فيلا كلاسيكية بالطابوق الأحمر وإطارات بيضاء وقت الغروب"
 cover_alt_en: "Classic red-brick villa with white trims at dusk"
-gallery: []
+gallery:
+  - file: ./villa-055-al-mutlaa-02-2000.webp
+    alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+    alt_en: "The villa at blue hour with facade and window lighting"
 featured: false
 order: 160
 client_consent: true

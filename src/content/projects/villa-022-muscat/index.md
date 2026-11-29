@@ -17,12 +17,15 @@ cover_alt_ar: "فيلا حديثة بيضاء بنوافذ زجاجية كبير
 cover_alt_en: "White modern villa with large glazing"
 gallery:
   - file: ./villa-022-muscat-02-2000.webp
+    alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+    alt_en: "The villa at blue hour with facade and window lighting"
+  - file: ./villa-022-muscat-03-2000.webp
     alt_ar: "واجهة بشرفات وتكسية خشبية"
     alt_en: "Facade with balconies and timber cladding"
-  - file: ./villa-022-muscat-03-2000.webp
+  - file: ./villa-022-muscat-04-2000.webp
     alt_ar: "الواجهة وقت الغروب"
     alt_en: "The facade at dusk"
-  - file: ./villa-022-muscat-04-2000.webp
+  - file: ./villa-022-muscat-05-2000.webp
     alt_ar: "المسبح والفناء ليلاً"
     alt_en: "Pool and courtyard at night"
 featured: true

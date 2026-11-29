@@ -17,12 +17,15 @@ cover_alt_ar: "فيلا حديثة بواجهة حجر فاتح وتكسية خ�
 cover_alt_en: "Modern villa with light stone and timber cladding"
 gallery:
   - file: ./villa-010-al-qatif-02-2000.webp
+    alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+    alt_en: "The villa at blue hour with facade and window lighting"
+  - file: ./villa-010-al-qatif-03-2000.webp
     alt_ar: "الواجهة ليلاً مع إضاءة الشرفات"
     alt_en: "The facade at night with lit balconies"
-  - file: ./villa-010-al-qatif-03-2000.webp
+  - file: ./villa-010-al-qatif-04-2000.webp
     alt_ar: "زاوية الفيلا مع الشرفات الزجاجية"
     alt_en: "Corner view with glass balconies"
-  - file: ./villa-010-al-qatif-04-2000.webp
+  - file: ./villa-010-al-qatif-05-2000.webp
     alt_ar: "الكتلة بدون الأسوار الخارجية"
     alt_en: "The building shown without its boundary walls"
 featured: false

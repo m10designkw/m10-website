@@ -17,21 +17,24 @@ cover_alt_ar: "فيلا بأقواس ومشربيات وإضاءة على الو
 cover_alt_en: "Villa with arches, mashrabiya screens and facade lighting"
 gallery:
   - file: ./villa-023-abu-dhabi-02-2000.webp
+    alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+    alt_en: "The villa at blue hour with facade and window lighting"
+  - file: ./villa-023-abu-dhabi-03-2000.webp
     alt_ar: "زاوية الفيلا مع الأشجار"
     alt_en: "Corner view with trees"
-  - file: ./villa-023-abu-dhabi-03-2000.webp
+  - file: ./villa-023-abu-dhabi-04-2000.webp
     alt_ar: "الواجهة مع النوافذ المقوسة"
     alt_en: "Facade with arched windows"
-  - file: ./villa-023-abu-dhabi-04-2000.webp
+  - file: ./villa-023-abu-dhabi-05-2000.webp
     alt_ar: "الواجهة الجانبية مع المشربية"
     alt_en: "Side facade with a mashrabiya screen"
-  - file: ./villa-023-abu-dhabi-05-2000.webp
+  - file: ./villa-023-abu-dhabi-06-2000.webp
     alt_ar: "جلسة خارجية في الفناء"
     alt_en: "Outdoor seating in the courtyard"
-  - file: ./villa-023-abu-dhabi-06-2000.webp
+  - file: ./villa-023-abu-dhabi-07-2000.webp
     alt_ar: "الفناء مع النافورة"
     alt_en: "Courtyard with a fountain"
-  - file: ./villa-023-abu-dhabi-07-2000.webp
+  - file: ./villa-023-abu-dhabi-08-2000.webp
     alt_ar: "ممر المدخل الجانبي"
     alt_en: "Side entrance path"
 featured: true

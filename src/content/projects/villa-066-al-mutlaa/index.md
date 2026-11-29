@@ -12,14 +12,17 @@ year:
 status:
 plot_m2: 400
 floors:
-cover: ./villa-066-al-mutlaa-01-1200.webp
+cover: ./villa-066-al-mutlaa-01-2000.webp
 cover_alt_ar: "فيلا كلاسيكية بيضاء بمدخل مقوس وحديقة"
 cover_alt_en: "White classic villa with an arched entrance and garden"
 gallery:
-  - file: ./villa-066-al-mutlaa-02-1200.webp
+  - file: ./villa-066-al-mutlaa-02-2000.webp
+    alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+    alt_en: "The villa at blue hour with facade and window lighting"
+  - file: ./villa-066-al-mutlaa-03-1200.webp
     alt_ar: "الواجهة الأمامية مع إضاءة الحديقة"
     alt_en: "Front facade with garden lighting"
-  - file: ./villa-066-al-mutlaa-03-1200.webp
+  - file: ./villa-066-al-mutlaa-04-1200.webp
     alt_ar: "الواجهة الجانبية مع الحديقة"
     alt_en: "Side facade with the garden"
 featured: true
