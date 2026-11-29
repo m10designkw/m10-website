@@ -18,7 +18,7 @@ const description =
     ? 'استوديو تصميم معماري كويتي لتصميم القسائم والفلل السكنية: مخططات داخلية، واجهات، إضاءة وأسقف ونقاط كهرباء. تواصل معنا بالواتساب.'
     : 'Kuwaiti architecture studio designing private residential plots and villas: layouts, facades, lighting, ceilings and electrical plans. Contact us on WhatsApp.';
 ---
-<Base lang={lang} path="/" title={lang === 'ar' ? 'استوديو إم 10 | تصميم فلل وقسائم سكنية في الكويت' : 'M10 Design Studio | Villa and residential design in Kuwait'} description={description} preload={heroImg ? { src: heroImg.src, srcset: heroImg.srcset, sizes: '100vw' } : undefined}>
+<Base lang={lang} path="/" title={lang === 'ar' ? 'M10 Design Studio | تصميم فلل وقسائم سكنية في الكويت' : 'M10 Design Studio | Villa and residential design in Kuwait'} description={description} preload={heroImg ? { src: heroImg.src, srcset: heroImg.srcset, sizes: '100vw' } : undefined}>
   <section class="hero">
     {heroImg && (
       <img class="hero-bg" src={heroImg.src} srcset={heroImg.srcset} sizes="100vw" alt={lang === 'ar' ? site.hero.alt_ar : site.hero.alt_en} width="2000" height="1333" fetchpriority="high" decoding="async" />
