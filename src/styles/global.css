@@ -320,3 +320,24 @@ h1, h2, .card-title, .stat-num { font-family: 'Alexandria', var(--font); }
 .rp-next { inset-inline-end: -12px; }
 [dir='rtl'] .rp-nav { transform: scaleX(-1); }
 @media (min-width: 900px) { .rp-nav { display: block; } .report-hint { display: none; } }
+
+/* Services as a swipeable strip, one card per service */
+.slider-wrap { position: relative; margin-top: 1.5rem; }
+.slider-wrap .rp-nav { top: 30%; }
+.slider { list-style: none; margin: 0; padding: 0.25rem 0 1rem; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.svc-card { flex: 0 0 min(84vw, 380px); scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+.svc-card-img { display: block; aspect-ratio: 4 / 3; background: #f4f3f1; overflow: hidden; }
+.svc-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.svc-card-img.plan img { object-fit: contain; background: var(--white); }
+.svc-card-img.blank { display: grid; place-items: center; background: var(--charcoal); }
+.svc-card-img.blank span { font-size: 4rem; font-weight: 800; color: var(--orange); }
+.svc-card.soon .svc-card-img.blank span { color: var(--gray-light); }
+.svc-card-body { padding: 1.1rem 1.2rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.svc-card-num { margin: 0; display: flex; gap: 0.6rem; align-items: baseline; font-size: 0.85rem; }
+.svc-card-num > span:first-child { color: #b84a00; font-weight: 800; }
+.svc-card h2 { font-size: 1.3rem; margin: 0; display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.svc-card-sum { margin: 0; color: var(--text-2); }
+.svc-card-get summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.svc-card-get ul { margin: 0 0 0.5rem; padding-inline-start: 1.2rem; color: var(--text-2); font-size: 0.95rem; }
+.svc-card-actions { margin-top: auto; padding-top: 0.5rem; }
+.svc-card-actions .btn { width: 100%; }
