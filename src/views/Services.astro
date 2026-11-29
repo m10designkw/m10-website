@@ -20,7 +20,7 @@ const cards = services.map((sv, i) => {
   const d = sv.data;
   const ex = d.examples[0];
   const img = ex ? projectImage(ex.project, ex.file) : d.page ? reportCover : null;
-  const isPlan = ex ? /plan|lighting|elevation/.test(ex.file) : Boolean(d.page);
+  const isPlan = ex ? !/-\d{2}-2000\.webp$/.test(ex.file) : Boolean(d.page);
   return {
     id: sv.id,
     n: String(i + 1).padStart(2, '0'),

@@ -20,16 +20,10 @@ deliverables_en:
   - Gypsum ceiling plan
   - AC openings layout
 examples:
-  - project: villa-053-al-mutlaa
-    file: ./villa-053-al-mutlaa-01-2000.webp
-    label_ar: الواجهة
-    label_en: Facade
-    alt_ar: "صورة واجهة فيلا من مشاريعنا في المطلاع"
-    alt_en: "Facade render of one of our villas in Al Mutlaa"
-  - project: villa-053-al-mutlaa
-    file: ./villa-053-al-mutlaa-plan-ground-2000.webp
-    label_ar: الدور الأرضي بالأثاث
-    label_en: Furnished ground floor
-    alt_ar: "توزيع الدور الأرضي بالأثاث من فوق لنفس الفيلا، بدون مقاسات"
-    alt_en: "Furnished top-down ground floor of the same villa, without dimensions"
+  - project: villa-084-al-mutlaa
+    file: ./villa-084-al-mutlaa-views-3d-2000.webp
+    label_ar: لقطات ثلاثية الأبعاد للبيت
+    label_en: 3D views of the house
+    alt_ar: "لقطات ثلاثية الأبعاد للفيلا من ست زوايا"
+    alt_en: "3D views of the villa from six angles"
 ---
