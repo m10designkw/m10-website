@@ -1,0 +1,40 @@
+name: Import plan sets (encrypted, one-off)
+
+# Downloads the PDFs in _import/enc/files.json, renders every page to JPG,
+# and commits them only as an encrypted archive (key wrapped with _import/enc/pub.pem).
+on:
+  push:
+    branches: ['import/**']
+    paths: ['_import/enc/files.json']
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, render, encrypt
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          set -e
+          mkdir -p /tmp/w
+          for row in $(jq -r 'to_entries[]|"\(.key)=\(.value)"' _import/enc/files.json); do
+            name=${row%%=*}; id=${row#*=}
+            curl -sSL -o /tmp/w/$name.pdf "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
+            file /tmp/w/$name.pdf
+            mkdir -p /tmp/w/$name
+            pdftoppm -r 130 -jpeg -jpegopt quality=85 /tmp/w/$name.pdf /tmp/w/$name/p
+            tar -C /tmp/w -cf /tmp/w/$name.tar $name
+            key=$(openssl rand -hex 32)
+            openssl enc -aes-256-cbc -pbkdf2 -salt -pass pass:$key -in /tmp/w/$name.tar -out _import/enc/$name.tar.enc
+            printf '%s' "$key" | openssl pkeyutl -encrypt -pubin -inkey _import/enc/pub.pem -pkeyopt rsa_padding_mode:oaep -out _import/enc/$name.key.enc
+            ls -la _import/enc/$name.tar.enc
+          done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add _import/enc/*.enc
+          git commit -m "Encrypted plan pages" && git push
