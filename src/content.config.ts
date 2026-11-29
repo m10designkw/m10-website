@@ -32,6 +32,12 @@ const projects = defineCollection({
     cover_alt_en: z.string(),
     gallery: z.array(imageItem).default([]),
     video: z.string().url().optional(), // YouTube link
+    night: imageItem.optional(), // blue-hour version of the cover, for the day/night slider
+    plan: imageItem.optional(), // furnished top-down plan, never a measured drawing
+    story_need_ar: z.string().default(''), // what the family asked for (shown only when filled)
+    story_need_en: z.string().default(''),
+    story_solution_ar: z.string().default(''), // how the design answered it
+    story_solution_en: z.string().default(''),
     featured: z.boolean().default(false),
     order: z.number().default(100),
     client_consent: z.boolean().default(false),

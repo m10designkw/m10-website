@@ -25,6 +25,14 @@ gallery:
   - file: ./villa-066-al-mutlaa-04-1200.webp
     alt_ar: "الواجهة الجانبية مع الحديقة"
     alt_en: "Side facade with the garden"
+night:
+  file: ./villa-066-al-mutlaa-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: true
 order: 40
 client_consent: true

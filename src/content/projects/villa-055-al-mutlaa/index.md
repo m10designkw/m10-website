@@ -19,6 +19,14 @@ gallery:
   - file: ./villa-055-al-mutlaa-02-2000.webp
     alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
     alt_en: "The villa at blue hour with facade and window lighting"
+night:
+  file: ./villa-055-al-mutlaa-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: false
 order: 160
 client_consent: true

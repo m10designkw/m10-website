@@ -28,6 +28,14 @@ gallery:
   - file: ./villa-010-al-qatif-05-2000.webp
     alt_ar: "الكتلة بدون الأسوار الخارجية"
     alt_en: "The building shown without its boundary walls"
+night:
+  file: ./villa-010-al-qatif-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: false
 order: 110
 client_consent: true
