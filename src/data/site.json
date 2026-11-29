@@ -61,8 +61,7 @@
     "Bosnia"
   ],
   "consultation": {
-    "turnaround_ar": "",
-    "turnaround_en": "",
-    "_note": "Fill turnaround when confirmed (e.g. a number of working days). The before/after example is added in the consultation page once a real approved pair is chosen."
+    "turnaround_ar": "أقل من 30 يوم",
+    "turnaround_en": "Under 30 days"
   }
 }

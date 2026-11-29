@@ -13,6 +13,13 @@ const svc = await getEntry('services', '06-plan-review');
 const items = svc ? (ar ? svc.data.deliverables_ar : svc.data.deliverables_en) : [];
 const turnaround = ar ? site.consultation?.turnaround_ar : site.consultation?.turnaround_en;
 const msg = waMessages.consult;
+const pages = import.meta.glob('/src/assets/consultation/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const slides = c.slides.map((sl, i) => {
+  const n = String(i + 1).padStart(2, '0');
+  const small = pages[`/src/assets/consultation/report-${n}-600.webp`];
+  const big = pages[`/src/assets/consultation/report-${n}-1200.webp`];
+  return { ...sl, small, big };
+}).filter((sl) => sl.small && sl.big);
 ---
 <Base lang={lang} path="/consultation/" title={c.seoTitle} description={c.seoDesc} waMessage={msg}>
   <section class="consult-hero">
@@ -53,6 +60,34 @@ const msg = waMessages.consult;
     </div>
   </section>
 
+  {slides.length > 0 && (
+    <section class="section report-sec">
+      <div class="wrap">
+        <h2>{c.reportTitle}</h2>
+        <p class="muted report-lead">{c.reportLead}</p>
+        <div class="report-wrap">
+          <button type="button" class="rp-nav rp-prev" aria-label={c.reportPrev} data-dir="-1">‹</button>
+          <ol class="report" tabindex="0" aria-label={c.reportTitle}>
+            {slides.map((sl, i) => (
+              <li>
+                <button type="button" class="report-page" data-full={sl.big} aria-label={sl.a}>
+                  <img src={sl.small} srcset={`${sl.small} 600w, ${sl.big} 1200w`} sizes="(min-width: 960px) 340px, 78vw" alt={sl.a} width="600" height="849" loading="lazy" decoding="async" />
+                </button>
+                <p><span class="rp-num">{String(i + 1).padStart(2, '0')}</span> {sl.c}</p>
+              </li>
+            ))}
+          </ol>
+          <button type="button" class="rp-nav rp-next" aria-label={c.reportNext} data-dir="1">›</button>
+        </div>
+        <p class="muted report-hint">{c.reportHint}</p>
+      </div>
+      <dialog class="lightbox" aria-label={c.reportTitle}>
+        <form method="dialog"><button class="lb-close" aria-label={s.close}>×</button></form>
+        <img alt="" />
+      </dialog>
+    </section>
+  )}
+
   <section class="section">
     <div class="wrap">
       <h2>{c.howTitle}</h2>
@@ -70,4 +105,28 @@ const msg = waMessages.consult;
       <a class="btn btn-dark" href={wa(msg)} rel="noopener" data-track="whatsapp">{c.cta}</a>
     </div>
   </section>
+  <script>
+    const list = document.querySelector('.report') as HTMLElement | null;
+    document.querySelectorAll<HTMLButtonElement>('.rp-nav').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (!list) return;
+        const item = list.querySelector('li') as HTMLElement | null;
+        const step = (item?.offsetWidth ?? 300) + 16;
+        const rtl = getComputedStyle(list).direction === 'rtl';
+        const dir = Number(b.dataset.dir) * (rtl ? -1 : 1);
+        list.scrollBy({ left: dir * step, behavior: 'smooth' });
+      });
+    });
+    const dlg = document.querySelector('.report-sec dialog.lightbox') as HTMLDialogElement | null;
+    const big = dlg?.querySelector('img') as HTMLImageElement | null;
+    document.querySelectorAll<HTMLButtonElement>('.report-page').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (!dlg || !big) return;
+        big.src = b.dataset.full ?? '';
+        big.alt = b.getAttribute('aria-label') ?? '';
+        dlg.showModal();
+      });
+    });
+    dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  </script>
 </Base>
