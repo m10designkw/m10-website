@@ -32,6 +32,11 @@ night:
   file: ./villa-010-al-qatif-02-2000.webp
   alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
   alt_en: "The villa at blue hour with facade and window lighting"
+plan:
+  file: ./villa-010-al-qatif-plan-first-2000.webp
+  alt_ar: "توزيع الدور الأول بالأثاث من فوق، بدون مقاسات"
+  alt_en: "Furnished top-down view of the first floor, without dimensions"
+plan_floor: first
 story_need_ar: ""
 story_need_en: ""
 story_solution_ar: ""

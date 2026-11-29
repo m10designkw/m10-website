@@ -99,8 +99,8 @@ const coverAlt = ar ? d.cover_alt_ar : d.cover_alt_en;
 
       {plan && (
         <section class="plan">
-          <h2>{s.planTitle}</h2>
-          <p class="muted">{s.planNote}</p>
+          <h2>{d.plan_floor === 'first' ? s.planTitleFirst : s.planTitle}</h2>
+          <p class="muted">{d.plan_floor === 'first' ? s.planNoteFirst : s.planNote}</p>
           <button type="button" class="plan-frame" data-full={plan.srcset.split(', ').pop()!.split(' ')[0]} aria-label={ar ? d.plan!.alt_ar : d.plan!.alt_en}>
             <img src={plan.src} srcset={plan.srcset} sizes="(min-width: 960px) 900px, 92vw" alt={ar ? d.plan!.alt_ar : d.plan!.alt_en} width="2000" height="1281" loading="lazy" decoding="async" />
           </button>
