@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { type Lang, site, t } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const ar = lang === 'ar';
+---
+<Base
+  lang={lang}
+  path="/about/"
+  title={s.aboutTitle}
+  description={ar ? 'استوديو تصميم معماري كويتي تأسس عام ٢٠١٢ على يد المهندسين فهد المتن وعبدالمحسن الريش.' : 'A Kuwaiti architecture studio founded in 2012 by architects Fahad Al Maten and Abdulmohsen Alreesh.'}
+>
+  <section class="section page-top">
+    <div class="wrap narrow">
+      <h1>{s.aboutTitle}</h1>
+      {ar ? (
+        <>
+          <p class="lead">استوديو تصميم معماري كويتي، تأسس عام ٢٠١٢ واحنا بعدنا طلاب بالجامعة.</p>
+          <p class="prose">كل بيت عندنا له تصميمه الخاص، لأنه ينبني على ميزانية صاحبه وموقع الأرض وشكلها واحتياجات العائلة، مهما كان حجم المشروع. هدفنا نوازن بين البرنامج والميزانية وطموح العميل، ونطلع بأفضل نتيجة ممكنة.</p>
+        </>
+      ) : (
+        <>
+          <p class="lead">A Kuwaiti architecture studio, founded in 2012 while we were still at university.</p>
+          <p class="prose">Every home we design is its own, shaped by the owner's budget, the site, the shape of the plot and the family's needs, whatever the size of the project. We balance the brief, the budget and the client's ambitions to reach the best possible result.</p>
+        </>
+      )}
+      <h2>{s.founders}</h2>
+      <div class="partners">
+        {site.partners.map((p) => (
+          <div class="partner">
+            <h3>{ar ? p.name_ar : p.name_en}</h3>
+            <p>{ar ? p.bio_ar : p.bio_en}</p>
+          </div>
+        ))}
+      </div>
+      <h2>{s.countries}</h2>
+      <p>{(ar ? site.countries_ar : site.countries_en).join(ar ? '، ' : ', ')}</p>
+    </div>
+  </section>
+</Base>

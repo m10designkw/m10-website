@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { publishedProjects, visibleServices } from '../lib/content';
+import { type Lang, lp, t, wa, waMessages } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const projects = await publishedProjects();
+const featured = (projects.filter((p) => p.data.featured).length ? projects.filter((p) => p.data.featured) : projects).slice(0, 6);
+const services = (await visibleServices()).filter((x) => x.data.status === 'live').slice(0, 4);
+const description =
+  lang === 'ar'
+    ? 'استوديو تصميم معماري كويتي لتصميم القسائم والفلل السكنية: مخططات داخلية، واجهات، إضاءة وأسقف ونقاط كهرباء. تواصل معنا بالواتساب.'
+    : 'Kuwaiti architecture studio designing private residential plots and villas: layouts, facades, lighting, ceilings and electrical plans. Contact us on WhatsApp.';
+---
+<Base lang={lang} path="/" title={lang === 'ar' ? 'استوديو إم ١٠ | تصميم فلل وقسائم سكنية في الكويت' : 'M10 Design Studio | Villa and residential design in Kuwait'} description={description}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">M10 Design Studio</p>
+        <h1>{s.heroTitle}</h1>
+        <p class="lead">{s.heroLead}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={wa(waMessages.general)} rel="noopener" data-track="whatsapp">{s.whatsappCta}</a>
+          <a class="btn btn-ghost" href={lp(lang, '/projects/')}>{s.seeProjects}</a>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <span class="tb-cell"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{s.featured}</h2>
+        <a href={lp(lang, '/projects/')}>{s.allProjects}</a>
+      </div>
+      {featured.length ? (
+        <div class="grid">{featured.map((p, i) => <ProjectCard lang={lang} project={p} eager={i < 2} />)}</div>
+      ) : (
+        <p class="muted">{s.noProjects}</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>{s.howTitle}</h2>
+      <ol class="steps">
+        {s.how.map((st) => (
+          <li><h3>{st.t}</h3><p>{st.d}</p></li>
+        ))}
+      </ol>
+      <p class="muted">{s.remote}</p>
+    </div>
+  </section>
+
+  {services.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{s.servicesTitle}</h2>
+          <a href={lp(lang, '/services/')}>{s.servicesTitle}</a>
+        </div>
+        <ul class="service-list">
+          {services.map((sv) => (
+            <li><h3>{lang === 'ar' ? sv.data.title_ar : sv.data.title_en}</h3><p>{lang === 'ar' ? sv.data.summary_ar : sv.data.summary_en}</p></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="cta-band">
+    <div class="wrap cta-inner">
+      <h2>{s.askAbout}</h2>
+      <a class="btn btn-dark" href={wa(waMessages.general)} rel="noopener" data-track="whatsapp">{s.whatsappCta}</a>
+    </div>
+  </section>
+</Base>

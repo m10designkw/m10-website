@@ -1,0 +1,21 @@
+---
+import { type Lang, site, t, wa, waMessages } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <img src={`${import.meta.env.BASE_URL}brand/logo-stacked.svg`} alt="M10 Design Studio" width="150" height="104" loading="lazy" />
+    </div>
+    <ul class="foot-links">
+      <li><a href={wa(waMessages.general)} rel="noopener">{s.whatsappCta}: <span dir="ltr">{site.phone_display}</span></a></li>
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener">Instagram @{site.instagram}</a></li>
+    </ul>
+    <p class="copy">© {year} {lang === 'ar' ? site.name_ar : site.name_en}. {s.rights}.</p>
+  </div>
+</footer>

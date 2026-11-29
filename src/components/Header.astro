@@ -1,0 +1,28 @@
+---
+import { type Lang, lp, t, u } from '../lib/site';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const s = t[lang];
+const links = [
+  { href: '/projects/', label: s.nav.projects },
+  { href: '/services/', label: s.nav.services },
+  { href: '/about/', label: s.nav.about },
+  { href: '/contact/', label: s.nav.contact },
+];
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const isActive = (href: string) => path.startsWith(href);
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={lp(lang, '/')} aria-label={lang === 'ar' ? 'الرئيسية' : 'Home'}>
+      <img src={u('/brand/logo-horizontal-darktext.svg')} alt="M10 Design Studio" width="186" height="50" />
+    </a>
+    <nav class="nav" aria-label={lang === 'ar' ? 'القائمة الرئيسية' : 'Main'}>
+      {links.map((l) => (
+        <a href={lp(lang, l.href)} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <a class="lang" href={lp(other, path)} hreflang={other} lang={other}>{s.switchLang}</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,89 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { projectImage } from '../lib/images';
+import { splitBody, youtubeId } from '../lib/content';
+import { type Lang, lp, statusLabels, t, typeLabels, wa, waMessages } from '../lib/site';
+
+interface Props { lang: Lang; project: CollectionEntry<'projects'> }
+const { lang, project } = Astro.props;
+const d = project.data;
+const s = t[lang];
+const ar = lang === 'ar';
+const title = ar ? d.title_ar : d.title_en;
+const area = ar ? d.area_ar : d.area_en;
+const country = ar ? d.country_ar : d.country_en;
+const cover = projectImage(project.id, d.cover);
+const gallery = d.gallery
+  .map((g) => ({ img: projectImage(project.id, g.file), alt: ar ? g.alt_ar : g.alt_en }))
+  .filter((g) => g.img);
+const body = splitBody(project.body)[lang];
+const yt = youtubeId(d.video);
+const num = d.number ?? project.id;
+const fmt = (n: number) => n.toLocaleString(ar ? 'ar-KW' : 'en-US');
+const plotText = d.plot_m2 ? `${fmt(d.plot_m2)} ${s.sqm}` : '';
+const description = ar
+  ? `${title}${plotText ? `، أرض ${plotText}` : ''} في ${area}. ${body[0] ?? ''}`.slice(0, 158)
+  : `${title}${plotText ? `, ${plotText} plot` : ''} in ${area}. ${body[0] ?? ''}`.slice(0, 158);
+const facts = [
+  { k: s.area, v: [area, country].filter(Boolean).join(ar ? '، ' : ', ') },
+  plotText && { k: s.plot, v: plotText },
+  d.floors && { k: s.floors, v: fmt(d.floors) },
+  { k: s.status, v: statusLabels[d.status][lang] },
+  d.year && { k: s.year, v: String(d.year) },
+].filter(Boolean) as { k: string; v: string }[];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: title,
+  genre: typeLabels[d.type].en,
+  locationCreated: { '@type': 'Place', name: [d.area_en, d.country_en].filter(Boolean).join(', ') },
+  creator: { '@type': 'Organization', name: 'M10 Design Studio' },
+  ...(d.year ? { dateCreated: String(d.year) } : {}),
+};
+---
+<Base lang={lang} path={`/projects/${project.id}/`} title={title} description={description} image={cover?.src} waMessage={waMessages.project(num)} jsonLd={jsonLd}>
+  <article class="project">
+    {cover && (
+      <div class="project-cover">
+        <img src={cover.src} srcset={cover.srcset} sizes="100vw" alt={ar ? d.cover_alt_ar : d.cover_alt_en} width="2000" height="1333" fetchpriority="high" />
+      </div>
+    )}
+    <div class="wrap project-body">
+      <nav class="crumbs"><a href={lp(lang, '/projects/')}>{s.nav.projects}</a></nav>
+      <h1>{title}</h1>
+      <dl class="facts">
+        {facts.map((f) => (<div><dt>{f.k}</dt><dd>{f.v}</dd></div>))}
+      </dl>
+      {body.map((p) => <p class="prose">{p}</p>)}
+      <a class="btn btn-primary" href={wa(waMessages.project(num))} rel="noopener" data-track="whatsapp">{s.askAbout} {s.whatsappCta}</a>
+    </div>
+    {yt && (
+      <div class="wrap video">
+        <button class="yt" type="button" data-yt={yt} aria-label={s.video}>
+          <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
+          <span>▶ {s.video}</span>
+        </button>
+      </div>
+    )}
+    {gallery.length > 0 && (
+      <div class="wrap gallery">
+        {gallery.map((g) => (
+          <img src={g.img!.src} srcset={g.img!.srcset} sizes="(min-width: 960px) 60vw, 100vw" alt={g.alt} width="1200" height="800" loading="lazy" decoding="async" />
+        ))}
+      </div>
+    )}
+  </article>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('button.yt').forEach((b) =>
+      b.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+        f.title = b.getAttribute('aria-label') ?? 'video';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture';
+        f.allowFullscreen = true;
+        b.replaceWith(f);
+      }),
+    );
+  </script>
+</Base>

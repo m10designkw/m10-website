@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { type Lang, site, t, wa, waMessages } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const ar = lang === 'ar';
+---
+<Base
+  lang={lang}
+  path="/contact/"
+  title={s.contactTitle}
+  description={ar ? 'تواصل مع استوديو إم ١٠ بالواتساب لتصميم بيتك.' : 'Contact M10 Design Studio on WhatsApp about designing your home.'}
+>
+  <section class="section page-top">
+    <div class="wrap narrow">
+      <h1>{s.contactTitle}</h1>
+      <p class="lead">{s.contactLead}</p>
+      <a class="btn btn-primary" href={wa(waMessages.general)} rel="noopener" data-track="whatsapp">{s.whatsappCta}</a>
+      <dl class="facts contact-facts">
+        <div><dt>{ar ? 'واتساب' : 'WhatsApp'}</dt><dd><a href={wa(waMessages.general)} rel="noopener" dir="ltr">{site.phone_display}</a></dd></div>
+        <div><dt>{ar ? 'الإيميل' : 'Email'}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>{ar ? 'انستقرام' : 'Instagram'}</dt><dd><a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener" dir="ltr">@{site.instagram}</a></dd></div>
+      </dl>
+      <p class="muted">{s.remote}</p>
+    </div>
+  </section>
+</Base>

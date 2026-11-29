@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { visibleServices } from '../lib/content';
+import { type Lang, t, wa, waMessages } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const ar = lang === 'ar';
+const services = await visibleServices();
+---
+<Base
+  lang={lang}
+  path="/services/"
+  title={ar ? 'خدماتنا: تصميم معماري داخلي وواجهات وإضاءة' : 'Services: layouts, facades, lighting and more'}
+  description={ar ? 'خدمات استوديو إم ١٠: التصميم المعماري الداخلي، الواجهات والمواد، الأسقف والإضاءة، نقاط الكهرباء، الباقة المتكاملة، واستشارة تعديل مخطط قائم.' : 'M10 services: interior layouts, facades and materials, ceilings and lighting, electrical points, the full package, and existing-plan review.'}
+>
+  <section class="section page-top">
+    <div class="wrap">
+      <h1>{s.servicesTitle}</h1>
+      <div class="services">
+        {services.map((sv) => {
+          const d = sv.data;
+          const title = ar ? d.title_ar : d.title_en;
+          const items = ar ? d.deliverables_ar : d.deliverables_en;
+          return (
+            <article class:list={['service', { soon: d.status === 'soon' }]} id={sv.id}>
+              <header>
+                <h2>{title}</h2>
+                {d.status === 'soon' && <span class="badge">{s.soon}</span>}
+              </header>
+              <p>{ar ? d.summary_ar : d.summary_en}</p>
+              {items.length > 0 && (
+                <>
+                  <h3>{s.deliverables}</h3>
+                  <ul>{items.map((i) => <li>{i}</li>)}</ul>
+                </>
+              )}
+              {d.status === 'live' && (
+                <a class="text-link" href={wa(waMessages.service(d.title_ar))} rel="noopener" data-track="whatsapp">{s.whatsappCta}</a>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</Base>
