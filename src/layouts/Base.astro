@@ -15,9 +15,11 @@ interface Props {
   image?: string;
   waMessage?: string;
   jsonLd?: Record<string, unknown>;
+  /** Hero image to preload (the page's LCP image). */
+  preload?: { srcset: string; sizes: string; src: string };
 }
 
-const { lang, path, title, description, image, waMessage = waMessages.general, jsonLd } = Astro.props;
+const { lang, path, title, description, image, waMessage = waMessages.general, jsonLd, preload } = Astro.props;
 const siteUrl = Astro.site ?? new URL('https://www.m10designkw.com');
 const abs = (p: string) => new URL(u(p), siteUrl).toString();
 const arUrl = abs(path);
@@ -46,6 +48,7 @@ const org = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {preload && <link rel="preload" as="image" href={preload.src} imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high" />}
     <Fonts lang={lang} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

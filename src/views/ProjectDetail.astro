@@ -29,7 +29,7 @@ const facts = [
   { k: s.area, v: [area, country].filter(Boolean).join(ar ? '، ' : ', ') },
   plotText && { k: s.plot, v: plotText },
   d.floors && { k: s.floors, v: fmt(d.floors) },
-  { k: s.status, v: statusLabels[d.status][lang] },
+  d.status && { k: s.status, v: statusLabels[d.status][lang] },
   d.year && { k: s.year, v: String(d.year) },
 ].filter(Boolean) as { k: string; v: string }[];
 const jsonLd = {
@@ -42,7 +42,7 @@ const jsonLd = {
   ...(d.year ? { dateCreated: String(d.year) } : {}),
 };
 ---
-<Base lang={lang} path={`/projects/${project.id}/`} title={title} description={description} image={cover?.src} waMessage={waMessages.project(num)} jsonLd={jsonLd}>
+<Base lang={lang} path={`/projects/${project.id}/`} title={title} description={description} image={cover?.src} preload={cover ? { src: cover.src, srcset: cover.srcset, sizes: '100vw' } : undefined} waMessage={waMessages.project(num)} jsonLd={jsonLd}>
   <article class="project">
     {cover && (
       <div class="project-cover">

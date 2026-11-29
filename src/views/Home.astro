@@ -43,7 +43,7 @@ const description =
         <a href={lp(lang, '/projects/')}>{s.allProjects}</a>
       </div>
       {featured.length ? (
-        <div class="grid">{featured.map((p, i) => <ProjectCard lang={lang} project={p} eager={i < 2} />)}</div>
+        <div class="grid">{featured.map((p) => <ProjectCard lang={lang} project={p} />)}</div>
       ) : (
         <p class="muted">{s.noProjects}</p>
       )}
