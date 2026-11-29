@@ -11,4 +11,11 @@ deliverables_ar:
 deliverables_en:
   - Electrical points plan
   - Points quantity schedule
+examples:
+  - project: villa-084-al-mutlaa
+    file: ./villa-084-al-mutlaa-electrical-plan-2000.webp
+    label_ar: مخطط نقاط الكهرباء للدور الأرضي
+    label_en: Ground-floor electrical points plan
+    alt_ar: "مخطط توزيع الأفياش والمفاتيح للدور الأرضي مع جدول الكميات"
+    alt_en: "Ground-floor sockets and switches plan with quantity schedule"
 ---

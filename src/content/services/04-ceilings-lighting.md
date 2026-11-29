@@ -16,10 +16,10 @@ deliverables_en:
   - AC openings plan
   - Lighting quantity schedule by type
 examples:
-  - project: villa-069-wadi-al-banat
-    file: ./villa-069-wadi-al-banat-lighting-ground-2000.webp
+  - project: villa-084-al-mutlaa
+    file: ./villa-084-al-mutlaa-lighting-plan-2000.webp
     label_ar: مخطط الإضاءة للدور الأرضي
     label_en: Ground-floor lighting plan
-    alt_ar: "مخطط توزيع نقاط الإضاءة والأسقف للدور الأرضي، بدون مقاسات"
-    alt_en: "Ground-floor lighting points and ceiling plan, without dimensions"
+    alt_ar: "مخطط نقاط الإضاءة والأسقف للدور الأرضي مع جدول الكميات، بدون مقاسات"
+    alt_en: "Ground-floor lighting and ceiling plan with quantity schedule, without dimensions"
 ---
