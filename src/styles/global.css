@@ -76,6 +76,15 @@ p { margin: 0 0 1em; }
 .hero-mark .tb-cell { display: block; width: clamp(90px, 14vw, 180px); aspect-ratio: 1; background: var(--orange); }
 @media (max-width: 640px) { .hero-grid { grid-template-columns: 1fr; } .hero-mark { display: none; } }
 
+/* Numbers strip */
+.stats { background: var(--charcoal); color: var(--white); padding-block: 2rem; }
+.stats.compact { margin-block: 2rem; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.stat { display: flex; flex-direction: column; gap: 0.25rem; border-inline-start: 3px solid var(--orange); padding-inline-start: 1rem; }
+.stat-num { font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 700; line-height: 1.1; align-self: flex-start; }
+.stat-label { color: var(--gray-light); font-size: 0.95rem; }
+@media (max-width: 560px) { .stats-row { grid-template-columns: 1fr 1fr; } .stat:last-child { display: none; } }
+
 /* Sections */
 .section { padding-block: clamp(2.5rem, 6vw, 5rem); }
 .section.alt { background: #f6f6f5; }

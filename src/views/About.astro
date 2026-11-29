@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Stats from '../components/Stats.astro';
 import { type Lang, site, t } from '../lib/site';
 
 interface Props { lang: Lang }
@@ -27,6 +28,9 @@ const ar = lang === 'ar';
           <p class="prose">Every home we design is its own, shaped by the owner's budget, the site, the shape of the plot and the family's needs, whatever the size of the project. We balance the brief, the budget and the client's ambitions to reach the best possible result.</p>
         </>
       )}
+    </div>
+    <Stats lang={lang} compact />
+    <div class="wrap narrow">
       <h2>{s.founders}</h2>
       <div class="partners">
         {site.partners.map((p) => (

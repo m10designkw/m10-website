@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Stats from '../components/Stats.astro';
 import { publishedProjects, visibleServices } from '../lib/content';
 import { type Lang, lp, t, wa, waMessages } from '../lib/site';
 
@@ -32,6 +33,8 @@ const description =
       </div>
     </div>
   </section>
+
+  <Stats lang={lang} />
 
   <section class="section">
     <div class="wrap">

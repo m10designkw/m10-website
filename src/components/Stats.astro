@@ -1,0 +1,21 @@
+---
+import { type Lang, site } from '../lib/site';
+
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const ar = lang === 'ar';
+---
+<section class:list={['stats', { compact }]} aria-label={ar ? 'أرقامنا' : 'In numbers'}>
+  <div class="wrap stats-row">
+    {site.stats.map((st) => (
+      <div class="stat">
+        <span class="stat-num" dir="ltr">{ar ? st.value : st.value_en}</span>
+        <span class="stat-label">{ar ? st.label_ar : st.label_en}</span>
+      </div>
+    ))}
+    <div class="stat">
+      <span class="stat-num" dir="ltr">{ar ? '٢٠١٢' : '2012'}</span>
+      <span class="stat-label">{ar ? 'سنة التأسيس' : 'founded'}</span>
+    </div>
+  </div>
+</section>
