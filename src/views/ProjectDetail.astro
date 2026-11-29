@@ -42,7 +42,7 @@ const jsonLd = {
   ...(d.year ? { dateCreated: String(d.year) } : {}),
 };
 ---
-<Base lang={lang} path={`/projects/${project.id}/`} title={title} description={description} image={cover?.src} waMessage={waMessages.project(num)} jsonLd={jsonLd}>
+<Base lang={lang} path={`/projects/${project.id}/`} title={title} description={description} image={cover?.src} preload={cover ? { src: cover.src, srcset: cover.srcset, sizes: '100vw' } : undefined} waMessage={waMessages.project(num)} jsonLd={jsonLd}>
   <article class="project">
     {cover && (
       <div class="project-cover">

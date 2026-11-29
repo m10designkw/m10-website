@@ -3,8 +3,9 @@ import type { CollectionEntry } from 'astro:content';
 import { projectImage } from '../lib/images';
 import { type Lang, lp, t } from '../lib/site';
 
-interface Props { lang: Lang; project: CollectionEntry<'projects'>; eager?: boolean }
-const { lang, project, eager = false } = Astro.props;
+interface Props { lang: Lang; project: CollectionEntry<'projects'>; eager?: boolean; level?: 'h2' | 'h3' }
+const { lang, project, eager = false, level = 'h3' } = Astro.props;
+const Heading = level;
 const d = project.data;
 const s = t[lang];
 const img = projectImage(project.id, d.cover);
@@ -27,7 +28,7 @@ const area = lang === 'ar' ? d.area_ar : d.area_en;
     )}
   </div>
   <div class="card-meta">
-    <h3>{title}</h3>
+    <Heading class="card-title">{title}</Heading>
     <p>
       {area}
       {d.plot_m2 && <span class="dot"> · </span>}

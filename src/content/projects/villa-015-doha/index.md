@@ -16,10 +16,10 @@ cover: ./villa-015-doha-01-1200.webp
 cover_alt_ar: "فيلا كلاسيكية بسقف مائل ونوافذ مقوسة"
 cover_alt_en: "Classic villa with a mansard roof and arched windows"
 gallery:
-  - file: ./villa-015-doha-02-600.webp
+  - file: ./villa-015-doha-02-800.webp
     alt_ar: "المدخل والحديقة مع ممر الحجر"
     alt_en: "Entrance and garden with a stone path"
-  - file: ./villa-015-doha-03-600.webp
+  - file: ./villa-015-doha-03-800.webp
     alt_ar: "فناء داخلي بإضاءة دافئة"
     alt_en: "Inner courtyard with warm lighting"
 featured: false
