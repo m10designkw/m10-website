@@ -29,6 +29,10 @@ night:
   file: ./villa-003-west-abdullah-al-mubarak-02-2000.webp
   alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
   alt_en: "The villa at blue hour with facade and window lighting"
+plan:
+  file: ./villa-003-west-abdullah-al-mubarak-plan-ground-2000.webp
+  alt_ar: "توزيع الدور الأرضي بالأثاث من فوق، بدون مقاسات"
+  alt_en: "Furnished top-down view of the ground floor, without dimensions"
 story_need_ar: ""
 story_need_en: ""
 story_solution_ar: ""
