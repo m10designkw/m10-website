@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry } from 'astro:content';
+import site from '../data/site.json';
+import { type Lang, t, wa, waMessages } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const c = s.consult;
+const ar = lang === 'ar';
+const svc = await getEntry('services', '06-plan-review');
+const items = svc ? (ar ? svc.data.deliverables_ar : svc.data.deliverables_en) : [];
+const turnaround = ar ? site.consultation?.turnaround_ar : site.consultation?.turnaround_en;
+const msg = waMessages.consult;
+---
+<Base lang={lang} path="/consultation/" title={c.seoTitle} description={c.seoDesc} waMessage={msg}>
+  <section class="consult-hero">
+    <div class="wrap">
+      <p class="eyebrow">{c.title}</p>
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+      <div class="consult-hero-actions">
+        <a class="btn btn-primary" href={wa(msg)} rel="noopener" data-track="whatsapp">{c.cta}</a>
+        {turnaround && <span class="pill">{c.turnaround}: <bdi>{turnaround}</bdi></span>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap consult-why">
+      {c.why.map((w) => (
+        <div class="why-card">
+          <h2>{w.t}</h2>
+          <p>{w.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap consult-two">
+      <div>
+        <h2>{c.forTitle}</h2>
+        <ul class="ticks">{c.forList.map((i) => <li>{i}</li>)}</ul>
+      </div>
+      {items.length > 0 && (
+        <div class="get-card">
+          <h2>{c.getTitle}</h2>
+          <ul class="ticks">{items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{c.howTitle}</h2>
+      <ol class="steps">
+        {c.how.map((h) => (
+          <li><h3>{h.t}</h3><p>{h.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-inner">
+      <h2>{c.ctaBand}</h2>
+      <a class="btn btn-dark" href={wa(msg)} rel="noopener" data-track="whatsapp">{c.cta}</a>
+    </div>
+  </section>
+</Base>

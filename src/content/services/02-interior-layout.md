@@ -15,4 +15,11 @@ deliverables_en:
   - Furniture layout with dimensions
   - Sanitary and kitchen fixtures layout
   - Door schedule with quantities and sizes
+examples:
+  - project: villa-069-wadi-al-banat
+    file: ./villa-069-wadi-al-banat-plan-ground-2000.webp
+    label_ar: توزيع الأثاث للدور الأرضي
+    label_en: Furnished ground-floor layout
+    alt_ar: "توزيع الدور الأرضي بالأثاث من فوق لفيلا في وادي البنات، بدون مقاسات"
+    alt_en: "Furnished top-down ground floor of a villa in Wadi Al Banat, without dimensions"
 ---

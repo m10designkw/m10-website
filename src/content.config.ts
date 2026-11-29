@@ -57,6 +57,20 @@ const services = defineCollection({
     summary_en: z.string(),
     deliverables_ar: z.array(z.string()).default([]),
     deliverables_en: z.array(z.string()).default([]),
+    // Real examples from published projects: images live in that project's folder.
+    examples: z
+      .array(
+        z.object({
+          project: z.string(), // project folder id, e.g. villa-069-wadi-al-banat
+          file: z.string(), // e.g. ./villa-069-wadi-al-banat-plan-ground-2000.webp
+          label_ar: z.string(),
+          label_en: z.string(),
+          alt_ar: z.string(),
+          alt_en: z.string(),
+        }),
+      )
+      .default([]),
+    page: z.string().optional(), // a dedicated page for this service, e.g. /consultation/
   }),
 });
 
