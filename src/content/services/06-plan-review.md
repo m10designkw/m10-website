@@ -11,4 +11,5 @@ deliverables_ar:
 deliverables_en:
   - Report on wasted space, layout corrections and living improvements
   - Sketch of the proposed layout
+page: /consultation/
 ---

@@ -1,44 +1,76 @@
 ---
 import Base from '../layouts/Base.astro';
 import { visibleServices } from '../lib/content';
-import { type Lang, t, wa, waMessages } from '../lib/site';
+import { projectImage } from '../lib/images';
+import { type Lang, lp, t, wa, waMessages } from '../lib/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
 const ar = lang === 'ar';
 const services = await visibleServices();
+const num = (id: string) => id.match(/^villa-(\d+)/)?.[1] ?? '';
 ---
 <Base
   lang={lang}
   path="/services/"
   title={ar ? 'خدماتنا: تصميم معماري داخلي وواجهات وإضاءة' : 'Services: layouts, facades, lighting and more'}
-  description={ar ? 'خدماتنا: التصميم المعماري الداخلي، الواجهات والمواد، الأسقف والإضاءة، نقاط الكهرباء، الباقة المتكاملة، واستشارة تعديل مخطط قائم.' : 'M10 services: interior layouts, facades and materials, ceilings and lighting, electrical points, the full package, and existing-plan review.'}
+  description={ar ? 'خدماتنا: التصميم المعماري الداخلي، الواجهات والمواد، الأسقف والإضاءة، نقاط الكهرباء، الباقة المتكاملة، واستشارة مخطط قائم.' : 'M10 services: interior layouts, facades and materials, ceilings and lighting, electrical points, the full package, and plan review.'}
 >
   <section class="section page-top">
     <div class="wrap">
       <h1>{s.servicesTitle}</h1>
-      <div class="services">
+      <p class="lead services-lead">{s.servicesLead}</p>
+
+      <a class="consult-teaser" href={lp(lang, '/consultation/')}>
+        <span>
+          <strong>{s.consultTeaserTitle}</strong>
+          <span>{s.consultTeaserLead}</span>
+        </span>
+        <span class="consult-teaser-go">{s.consultMore}</span>
+      </a>
+
+      <div class="svc-list">
         {services.map((sv) => {
           const d = sv.data;
           const title = ar ? d.title_ar : d.title_en;
           const items = ar ? d.deliverables_ar : d.deliverables_en;
+          const ex = d.examples
+            .map((e) => ({ ...e, img: projectImage(e.project, e.file) }))
+            .filter((e) => e.img);
           return (
-            <article class:list={['service', { soon: d.status === 'soon' }]} id={sv.id}>
-              <header>
-                <h2>{title}</h2>
-                {d.status === 'soon' && <span class="badge">{s.soon}</span>}
-              </header>
-              <p>{ar ? d.summary_ar : d.summary_en}</p>
-              {items.length > 0 && (
-                <>
-                  <h3>{s.deliverables}</h3>
-                  <ul>{items.map((i) => <li>{i}</li>)}</ul>
-                </>
+            <article class:list={['svc', { soon: d.status === 'soon', 'has-media': ex.length > 0 }]} id={sv.id}>
+              {ex.length > 0 && (
+                <div class:list={['svc-media', { pair: ex.length > 1 }]}>
+                  {ex.map((e) => (
+                    <figure>
+                      <a href={lp(lang, `/projects/${e.project}/`)}>
+                        <img src={e.img!.src} srcset={e.img!.srcset} sizes={ex.length > 1 ? '(min-width: 960px) 300px, 46vw' : '(min-width: 960px) 600px, 92vw'} alt={ar ? e.alt_ar : e.alt_en} loading="lazy" decoding="async" width="1200" height="800" />
+                      </a>
+                      <figcaption>{ar ? e.label_ar : e.label_en} <span class="muted">· <bdi>{s.exampleFrom(num(e.project))}</bdi></span></figcaption>
+                    </figure>
+                  ))}
+                </div>
               )}
-              {d.status === 'live' && (
-                <a class="text-link" href={wa(waMessages.service(d.title_ar))} rel="noopener" data-track="whatsapp">{s.whatsappCta}</a>
-              )}
+              <div class="svc-text">
+                <header>
+                  <h2>{title}</h2>
+                  {d.status === 'soon' && <span class="badge">{s.soon}</span>}
+                </header>
+                <p>{ar ? d.summary_ar : d.summary_en}</p>
+                {items.length > 0 && (
+                  <>
+                    <h3>{s.deliverables}</h3>
+                    <ul>{items.map((i) => <li>{i}</li>)}</ul>
+                  </>
+                )}
+                {d.status === 'live' && (
+                  <div class="svc-actions">
+                    {d.page && <a class="btn btn-primary" href={lp(lang, d.page)}>{s.consultMore}</a>}
+                    <a class="text-link" href={wa(d.page ? waMessages.consult : waMessages.service(d.title_ar))} rel="noopener" data-track="whatsapp">{s.whatsappCta}</a>
+                  </div>
+                )}
+              </div>
             </article>
           );
         })}

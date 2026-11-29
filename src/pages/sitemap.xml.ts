@@ -4,7 +4,7 @@ import { publishedProjects } from '../lib/content';
 export const GET: APIRoute = async ({ site }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const origin = (site ?? new URL('https://www.m10designkw.com')).origin;
-  const paths = ['/', '/projects/', '/services/', '/about/', '/contact/'];
+  const paths = ['/', '/projects/', '/services/', '/consultation/', '/about/', '/contact/'];
   for (const p of await publishedProjects()) paths.push(`/projects/${p.id}/`);
   const loc = (p: string) => `${origin}${base}${p}`;
   const urls = paths
