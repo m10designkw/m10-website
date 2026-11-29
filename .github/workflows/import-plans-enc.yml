@@ -25,7 +25,7 @@ jobs:
             curl -sSL -o /tmp/w/$name.pdf "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
             file /tmp/w/$name.pdf
             mkdir -p /tmp/w/$name
-            pdftoppm -r 130 -jpeg -jpegopt quality=85 /tmp/w/$name.pdf /tmp/w/$name/p
+            if [[ $name == raw* ]]; then cp /tmp/w/$name.pdf /tmp/w/$name/; else pdftoppm -r 130 -jpeg -jpegopt quality=85 /tmp/w/$name.pdf /tmp/w/$name/p; fi
             tar -C /tmp/w -cf /tmp/w/$name.tar $name
             key=$(openssl rand -hex 32)
             openssl enc -aes-256-cbc -pbkdf2 -salt -pass pass:$key -in /tmp/w/$name.tar -out _import/enc/$name.tar.enc
