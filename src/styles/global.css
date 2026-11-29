@@ -50,9 +50,15 @@ p { margin: 0 0 1em; }
 .nav a[aria-current='page'] { border-color: var(--orange); }
 .nav a:hover { border-color: var(--charcoal); }
 .nav .lang { color: var(--text-2); font-weight: 400; }
+.lang-short { display: none; }
 @media (max-width: 640px) {
-  .bar { padding-block: 0.6rem; }
-  .nav { width: 100%; justify-content: space-between; font-size: 0.92rem; }
+  /* one slim row: icon logo + scrollable menu */
+  .bar { min-height: 56px; flex-wrap: nowrap; gap: 0.75rem; }
+  .brand img { width: 36px; height: 36px; }
+  .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0 0.9rem; font-size: 0.9rem; white-space: nowrap; }
+  .nav::-webkit-scrollbar { display: none; }
+  .lang-long { display: none; }
+  .lang-short { display: inline; }
 }
 
 /* Buttons */
@@ -64,17 +70,17 @@ p { margin: 0 0 1em; }
 .btn-dark { background: var(--charcoal); color: var(--white); }
 .text-link { font-weight: 700; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
-/* Hero: typography plus the orange title-block cell */
-.hero { padding-block: clamp(3rem, 9vw, 7rem); border-bottom: 1px solid var(--line);
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 48px 48px; background-position: center; }
-.hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; }
-.eyebrow { font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.85rem; color: var(--text-2); margin-bottom: 1rem; }
-.hero h1 { max-width: 16ch; background: var(--white); }
-.hero .lead { background: var(--white); }
+/* Hero: full-bleed render with the text on a solid dark veil (no gradients) */
+.hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: min(86svh, 780px); color: var(--white); background: var(--charcoal); }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero::before { content: ''; position: absolute; inset: 0; background: rgb(20 20 20 / 0.48); z-index: -1; }
+.hero-inner { padding-block: 3rem clamp(3rem, 8vw, 5.5rem); }
+.hero .tb-cell { display: block; width: 56px; height: 8px; background: var(--orange); margin-bottom: 1.25rem; }
+.hero h1 { max-width: 15ch; color: var(--white); }
+.hero .lead { color: rgb(255 255 255 / 0.9); max-width: 42ch; }
+.btn-light { border-color: var(--white); color: var(--white); }
+.btn-light:hover { background: var(--white); color: var(--charcoal); }
 .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
-.hero-mark .tb-cell { display: block; width: clamp(90px, 14vw, 180px); aspect-ratio: 1; background: var(--orange); }
-@media (max-width: 640px) { .hero-grid { grid-template-columns: 1fr; } .hero-mark { display: none; } }
 
 /* Numbers strip */
 .stats { background: var(--charcoal); color: var(--white); padding-block: 2rem; }
@@ -115,8 +121,8 @@ p { margin: 0 0 1em; }
 /* Steps */
 .steps { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); counter-reset: s; }
 .steps li { counter-increment: s; border-top: 2px solid var(--charcoal); padding-top: 1rem; }
-.steps li::before { content: counter(s, arabic-indic); display: block; font-size: 2rem; font-weight: 700; color: var(--orange); line-height: 1; margin-bottom: 0.5rem; }
-:lang(en) .steps li::before { content: '0' counter(s); }
+.steps li::before { content: counter(s); display: block; font-size: 2rem; font-weight: 700; color: var(--orange); line-height: 1; margin-bottom: 0.5rem; }
+.steps li::before { content: '0' counter(s); }
 .steps p { color: var(--text-2); margin: 0; }
 
 /* Services */
@@ -172,3 +178,10 @@ p { margin: 0 0 1em; }
 .wa-fab:hover { background: var(--charcoal); color: var(--white); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Phones: WhatsApp button shrinks to a round icon so it covers less of the photos */
+@media (max-width: 640px) {
+  .wa-fab { padding: 0; width: 54px; height: 54px; justify-content: center; inset-inline-end: 0.9rem; bottom: 0.9rem; }
+  .wa-fab span { display: none; }
+  .wa-fab svg { width: 26px; height: 26px; }
+}

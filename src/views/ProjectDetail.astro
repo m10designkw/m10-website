@@ -20,7 +20,7 @@ const gallery = d.gallery
 const body = splitBody(project.body)[lang];
 const yt = youtubeId(d.video);
 const num = d.number ?? project.id;
-const fmt = (n: number) => n.toLocaleString(ar ? 'ar-KW' : 'en-US');
+const fmt = (n: number) => n.toLocaleString(ar ? 'en-US' : 'en-US');
 const plotText = d.plot_m2 ? `${fmt(d.plot_m2)} ${s.sqm}` : '';
 const description = ar
   ? `${title}${plotText ? `، أرض ${plotText}` : ''} في ${area}. ${body[0] ?? ''}`.slice(0, 158)

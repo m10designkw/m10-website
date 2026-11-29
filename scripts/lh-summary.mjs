@@ -17,3 +17,17 @@ for (const run of manifest) {
     if (a[id] && a[id].score !== null && a[id].score < 1) console.log(`   ${id}: ${a[id].displayValue ?? ''}`);
   }
 }
+
+// Save Lighthouse's final phone screenshot of each page next to the report (kept as a CI artifact).
+import { writeFile } from 'node:fs/promises';
+const seen = new Set();
+for (const run of manifest) {
+  const path = new URL(run.url).pathname;
+  if (seen.has(path)) continue;
+  seen.add(path);
+  const lhr = JSON.parse(await readFile(run.jsonPath, 'utf8'));
+  const data = lhr.audits['final-screenshot']?.details?.data;
+  if (!data) continue;
+  const name = (path.replace(/\/+/g, '-').replace(/^-|-$/g, '') || 'home') + '.jpg';
+  await writeFile(`.lighthouseci/shot-${name}`, Buffer.from(data.split(',')[1], 'base64'));
+}
