@@ -32,7 +32,7 @@ const area = lang === 'ar' ? d.area_ar : d.area_en;
     <p>
       {area}
       {d.plot_m2 && <span class="dot"> · </span>}
-      {d.plot_m2 && <span>{d.plot_m2.toLocaleString(lang === 'ar' ? 'ar-KW' : 'en-US')} {s.sqm}</span>}
+      {d.plot_m2 && <span>{d.plot_m2.toLocaleString(lang === 'ar' ? 'en-US' : 'en-US')} {s.sqm}</span>}
     </p>
   </div>
 </a>

@@ -16,13 +16,16 @@ const isActive = (href: string) => path.startsWith(href);
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href={lp(lang, '/')} aria-label={lang === 'ar' ? 'الرئيسية' : 'Home'}>
-      <img src={u('/brand/logo-horizontal-darktext.svg')} alt="M10 Design Studio" width="186" height="50" />
+      <picture>
+        <source media="(max-width: 640px)" srcset={u('/brand/logo-icon.svg')} width="36" height="36" />
+        <img src={u('/brand/logo-horizontal-darktext.svg')} alt="M10 Design Studio" width="186" height="50" />
+      </picture>
     </a>
     <nav class="nav" aria-label={lang === 'ar' ? 'القائمة الرئيسية' : 'Main'}>
       {links.map((l) => (
         <a href={lp(lang, l.href)} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
-      <a class="lang" href={lp(other, path)} hreflang={other} lang={other}>{s.switchLang}</a>
+      <a class="lang" href={lp(other, path)} hreflang={other} lang={other} aria-label={s.switchLang}><span class="lang-long">{s.switchLang}</span><span class="lang-short" aria-hidden="true">{lang === 'ar' ? 'EN' : 'ع'}</span></a>
     </nav>
   </div>
 </header>

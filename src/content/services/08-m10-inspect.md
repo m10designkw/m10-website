@@ -1,5 +1,5 @@
 ---
-title_ar: إم ١٠ للفحص
+title_ar: إم 10 للفحص
 title_en: M10 Inspect
 order: 8
 status: soon
