@@ -28,6 +28,18 @@ gallery:
   - file: ./villa-053-al-mutlaa-05-2000.webp
     alt_ar: "فناء داخلي بواجهة زجاجية"
     alt_en: "Inner courtyard with a glass wall"
+night:
+  file: ./villa-053-al-mutlaa-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+plan:
+  file: ./villa-053-al-mutlaa-plan-ground-2000.webp
+  alt_ar: "توزيع الدور الأرضي بالأثاث من فوق، بدون مقاسات"
+  alt_en: "Furnished top-down view of the ground floor, without dimensions"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: true
 order: 60
 client_consent: true

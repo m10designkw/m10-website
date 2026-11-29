@@ -28,6 +28,14 @@ gallery:
   - file: ./villa-077-al-wafra-05-1200.webp
     alt_ar: "زاوية الفيلا"
     alt_en: "Corner view"
+night:
+  file: ./villa-077-al-wafra-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: false
 order: 90
 client_consent: true

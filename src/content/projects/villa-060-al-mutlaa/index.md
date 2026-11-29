@@ -22,6 +22,10 @@ gallery:
   - file: ./villa-060-al-mutlaa-03-2000.webp
     alt_ar: "المدخل مع الشاشة المعدنية والإضاءة"
     alt_en: "Entrance with a metal screen and lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: false
 order: 150
 client_consent: true

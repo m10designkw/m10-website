@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import PlotFilter from '../components/PlotFilter.astro';
 import { publishedProjects } from '../lib/content';
-import { type Lang, t, typeLabels } from '../lib/site';
+import { type Lang, t } from '../lib/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
 const projects = await publishedProjects();
-const types = (['villa', 'interior', 'renovation'] as const).filter((ty) => projects.some((p) => p.data.type === ty));
 ---
 <Base
   lang={lang}
@@ -16,16 +16,12 @@ const types = (['villa', 'interior', 'renovation'] as const).filter((ty) => proj
   title={lang === 'ar' ? 'مشاريعنا: تصاميم فلل وقسائم سكنية' : 'Projects: villa and residential designs'}
   description={lang === 'ar' ? 'مختارات من تصاميمنا للفلل والقسائم السكنية في الكويت ودول الخليج.' : 'Selected villa and residential designs by M10 Design Studio in Kuwait and the GCC.'}
 >
-  <section class="section page-top">
+  <section class="section page-top projects-sec">
     <div class="wrap">
       <h1>{s.nav.projects}</h1>
       {projects.length === 0 && <p class="muted">{s.noProjects}</p>}
-      {types.length > 1 && (
-        <div class="filters" role="radiogroup" aria-label={lang === 'ar' ? 'تصفية المشاريع' : 'Filter projects'}>
-          <input type="radio" name="f" id="f-all" checked /><label for="f-all">{s.all}</label>
-          {types.map((ty) => (<><input type="radio" name="f" id={`f-${ty}`} /><label for={`f-${ty}`}>{typeLabels[ty][lang]}</label></>))}
-        </div>
-      )}
+      {projects.length > 0 && <p class="muted filter-hint">{s.filterHint}</p>}
+      {projects.length > 0 && <PlotFilter lang={lang} id="all" />}
       <div class="grid">{projects.map((p, i) => <ProjectCard lang={lang} project={p} eager={i === 0} level="h2" />)}</div>
     </div>
   </section>

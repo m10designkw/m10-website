@@ -25,6 +25,14 @@ gallery:
   - file: ./villa-011-abu-dhabi-04-1200.webp
     alt_ar: "الفيلا من زاوية الشارع"
     alt_en: "The villa seen from the street corner"
+night:
+  file: ./villa-011-abu-dhabi-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: false
 order: 80
 client_consent: true

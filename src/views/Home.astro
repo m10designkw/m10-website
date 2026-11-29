@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Stats from '../components/Stats.astro';
+import PlotFilter from '../components/PlotFilter.astro';
 import { publishedProjects, visibleServices } from '../lib/content';
 import { projectImage } from '../lib/images';
 import { type Lang, lp, site, t, wa, waMessages } from '../lib/site';
@@ -10,7 +11,10 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
 const projects = await publishedProjects();
-const featured = (projects.filter((p) => p.data.featured).length ? projects.filter((p) => p.data.featured) : projects).slice(0, 6);
+const featured = projects.filter((p) => p.data.featured);
+const lead = featured[0] ?? projects[0];
+// featured first, then the rest, so the magazine grid opens on the strongest work
+const rest = [...featured.slice(1), ...projects.filter((p) => !p.data.featured)].filter((p) => p !== lead);
 const heroImg = projectImage(site.hero.project, site.hero.file);
 const services = (await visibleServices()).filter((x) => x.data.status === 'live').slice(0, 4);
 const description =
@@ -36,14 +40,19 @@ const description =
 
   <Stats lang={lang} />
 
-  <section class="section">
+  <section class="section projects-sec">
     <div class="wrap">
       <div class="section-head">
-        <h2>{s.featured}</h2>
+        <h2>{s.nav.projects}</h2>
         <a href={lp(lang, '/projects/')}>{s.allProjects}</a>
       </div>
-      {featured.length ? (
-        <div class="grid">{featured.map((p) => <ProjectCard lang={lang} project={p} />)}</div>
+      <p class="muted filter-hint">{s.filterHint}</p>
+      <PlotFilter lang={lang} id="home" />
+      {lead ? (
+        <div class="mag">
+          <ProjectCard lang={lang} project={lead} size="large" />
+          <div class="grid grid-tight">{rest.map((p) => <ProjectCard lang={lang} project={p} />)}</div>
+        </div>
       ) : (
         <p class="muted">{s.noProjects}</p>
       )}
@@ -78,9 +87,21 @@ const description =
     </section>
   )}
 
+  <section class="section faq-sec">
+    <div class="wrap narrow">
+      <h2>{s.faqTitle}</h2>
+      {s.faq.map((f, i) => (
+        <details class="faq" open={i === 0}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
   <section class="cta-band">
     <div class="wrap cta-inner">
-      <h2>{s.askAbout}</h2>
+      <h2>{s.ctaHome}</h2>
       <a class="btn btn-dark" href={wa(waMessages.general)} rel="noopener" data-track="whatsapp">{s.whatsappCta}</a>
     </div>
   </section>

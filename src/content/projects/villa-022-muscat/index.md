@@ -28,6 +28,14 @@ gallery:
   - file: ./villa-022-muscat-05-2000.webp
     alt_ar: "المسبح والفناء ليلاً"
     alt_en: "Pool and courtyard at night"
+night:
+  file: ./villa-022-muscat-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: true
 order: 50
 client_consent: true

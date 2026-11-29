@@ -22,6 +22,14 @@ gallery:
   - file: ./villa-034-al-masayel-03-2000.webp
     alt_ar: "زاوية الفيلا من الشارع"
     alt_en: "Corner view from the street"
+night:
+  file: ./villa-034-al-masayel-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: false
 order: 140
 client_consent: true

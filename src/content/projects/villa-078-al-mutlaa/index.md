@@ -37,6 +37,14 @@ gallery:
   - file: ./villa-078-al-mutlaa-08-2000.webp
     alt_ar: "الواجهة الجانبية بالنهار"
     alt_en: "Side facade in daylight"
+night:
+  file: ./villa-078-al-mutlaa-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: true
 order: 30
 client_consent: true

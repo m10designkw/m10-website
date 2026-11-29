@@ -37,6 +37,14 @@ gallery:
   - file: ./villa-079-halat-wabir-08-1200.webp
     alt_ar: "الواجهة الخلفية مع الجلسة"
     alt_en: "Rear facade with seating"
+night:
+  file: ./villa-079-halat-wabir-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: true
 order: 10
 client_consent: true

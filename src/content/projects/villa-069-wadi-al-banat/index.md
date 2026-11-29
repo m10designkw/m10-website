@@ -28,6 +28,14 @@ gallery:
   - file: ./villa-069-wadi-al-banat-05-1200.webp
     alt_ar: "الفيلا ليلاً"
     alt_en: "The villa at night"
+night:
+  file: ./villa-069-wadi-al-banat-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: false
 order: 100
 client_consent: true

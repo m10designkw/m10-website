@@ -1,0 +1,24 @@
+---
+// CSS-only plot-size filter (no JavaScript). The section that contains it hides
+// .card elements whose data-plot / data-region do not match the checked chip.
+import { type Lang, t } from '../lib/site';
+
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const f = t[lang].filters;
+const chips = [
+  { key: 'all', label: f.all },
+  { key: '400', label: f.p400 },
+  { key: '500', label: f.p500 },
+  { key: '800', label: f.p800 },
+  { key: 'gulf', label: f.gulf },
+];
+---
+<div class="filters" role="radiogroup" aria-label={t[lang].filterLabel}>
+  {chips.map((c, i) => (
+    <>
+      <input type="radio" name={`pf-${id}`} id={`pf-${id}-${c.key}`} class={`pf-${c.key}`} checked={i === 0} />
+      <label for={`pf-${id}-${c.key}`}><bdi>{c.label}</bdi></label>
+    </>
+  ))}
+</div>

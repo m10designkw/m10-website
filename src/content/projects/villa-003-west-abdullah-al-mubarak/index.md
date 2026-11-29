@@ -25,6 +25,14 @@ gallery:
   - file: ./villa-003-west-abdullah-al-mubarak-04-2000.webp
     alt_ar: "الواجهة الأمامية مع الشرفات المزروعة"
     alt_en: "Front elevation with planted terraces"
+night:
+  file: ./villa-003-west-abdullah-al-mubarak-02-2000.webp
+  alt_ar: "الفيلا وقت الغروب مع إضاءة الواجهة والنوافذ"
+  alt_en: "The villa at blue hour with facade and window lighting"
+story_need_ar: ""
+story_need_en: ""
+story_solution_ar: ""
+story_solution_en: ""
 featured: false
 order: 120
 client_consent: true
