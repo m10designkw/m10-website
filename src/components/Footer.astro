@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
     </div>
     <ul class="foot-links">
       <li><a href={wa(waMessages.general)} rel="noopener">{s.whatsappCta}: <span dir="ltr">{site.phone_display}</span></a></li>
-      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={`mailto:${site.email}`}>{lang === 'ar' ? 'راسلنا بالإيميل' : 'Email us'}</a></li>
       <li><a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener">Instagram @{site.instagram}</a></li>
     </ul>
     <p class="copy">© {year} {lang === 'ar' ? site.name_ar : site.name_en}. {s.rights}.</p>

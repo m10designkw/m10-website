@@ -1,5 +1,5 @@
 ---
-title_ar: إم 10 للتصميم الداخلي
+title_ar: M10 Interior
 title_en: M10 Interior
 order: 7
 status: soon
