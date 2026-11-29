@@ -22,6 +22,10 @@ gallery:
   - file: ./villa-060-al-mutlaa-03-2000.webp
     alt_ar: "المدخل مع الشاشة المعدنية والإضاءة"
     alt_en: "Entrance with a metal screen and lighting"
+plan:
+  file: ./villa-060-al-mutlaa-plan-ground-2000.webp
+  alt_ar: "توزيع الدور الأرضي بالأثاث من فوق، بدون مقاسات"
+  alt_en: "Furnished top-down view of the ground floor, without dimensions"
 story_need_ar: ""
 story_need_en: ""
 story_solution_ar: ""
