@@ -1,0 +1,33 @@
+---
+title_ar: "فيلا حديثة بواجهات زجاجية في مسقط"
+title_en: "Modern villa with glazed facades in Muscat"
+slug: villa-022-muscat
+number: "022"
+type: villa
+area_ar: "مسقط"
+area_en: "Muscat"
+country_ar: "عُمان"
+country_en: "Oman"
+year:
+status:
+plot_m2: 800
+floors:
+cover: ./villa-022-muscat-01-2000.webp
+cover_alt_ar: "فيلا حديثة بيضاء بنوافذ زجاجية كبيرة"
+cover_alt_en: "White modern villa with large glazing"
+gallery:
+  - file: ./villa-022-muscat-02-2000.webp
+    alt_ar: "واجهة بشرفات وتكسية خشبية"
+    alt_en: "Facade with balconies and timber cladding"
+  - file: ./villa-022-muscat-03-2000.webp
+    alt_ar: "الواجهة وقت الغروب"
+    alt_en: "The facade at dusk"
+  - file: ./villa-022-muscat-04-2000.webp
+    alt_ar: "المسبح والفناء ليلاً"
+    alt_en: "Pool and courtyard at night"
+featured: true
+order: 50
+client_consent: true
+draft: false
+---
+

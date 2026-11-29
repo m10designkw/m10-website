@@ -1,0 +1,24 @@
+---
+title_ar: "فيلا كلاسيكية بالطابوق في المطلاع"
+title_en: "Classic brick villa in Al-Mutlaa"
+slug: villa-055-al-mutlaa
+number: "055"
+type: villa
+area_ar: "المطلاع"
+area_en: "Al-Mutlaa"
+country_ar: "الكويت"
+country_en: "Kuwait"
+year:
+status:
+plot_m2: 400
+floors:
+cover: ./villa-055-al-mutlaa-01-2000.webp
+cover_alt_ar: "فيلا كلاسيكية بالطابوق الأحمر وإطارات بيضاء وقت الغروب"
+cover_alt_en: "Classic red-brick villa with white trims at dusk"
+gallery: []
+featured: false
+order: 160
+client_consent: true
+draft: false
+---
+

@@ -24,7 +24,7 @@ const projects = defineCollection({
     country_ar: z.string().optional(),
     country_en: z.string().optional(),
     year: z.number().nullable().optional(),
-    status: z.enum(['design', 'under-construction', 'built']).default('design'),
+    status: z.enum(['design', 'under-construction', 'built']).nullable().optional(), // empty until Fahad confirms
     plot_m2: z.number().nullable().optional(),
     floors: z.number().nullable().optional(),
     cover: z.string(),

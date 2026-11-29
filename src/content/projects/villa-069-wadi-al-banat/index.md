@@ -1,0 +1,33 @@
+---
+title_ar: "فيلا حديثة أفقية في وادي البنات"
+title_en: "Low modern villa in Wadi Al-Banat"
+slug: villa-069-wadi-al-banat
+number: "069"
+type: villa
+area_ar: "وادي البنات"
+area_en: "Wadi Al-Banat"
+country_ar: "قطر"
+country_en: "Qatar"
+year:
+status:
+plot_m2: 900
+floors:
+cover: ./villa-069-wadi-al-banat-01-1200.webp
+cover_alt_ar: "فيلا حديثة بيضاء وخشبية مع حديقة ونخيل"
+cover_alt_en: "White and timber modern villa with garden and palms"
+gallery:
+  - file: ./villa-069-wadi-al-banat-02-1200.webp
+    alt_ar: "زاوية الفيلا مع المدخل"
+    alt_en: "Corner view with the entrance"
+  - file: ./villa-069-wadi-al-banat-03-1200.webp
+    alt_ar: "الواجهة الجانبية"
+    alt_en: "Side facade"
+  - file: ./villa-069-wadi-al-banat-04-1200.webp
+    alt_ar: "الفيلا ليلاً"
+    alt_en: "The villa at night"
+featured: false
+order: 100
+client_consent: true
+draft: false
+---
+

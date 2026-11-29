@@ -29,7 +29,7 @@ const facts = [
   { k: s.area, v: [area, country].filter(Boolean).join(ar ? '، ' : ', ') },
   plotText && { k: s.plot, v: plotText },
   d.floors && { k: s.floors, v: fmt(d.floors) },
-  { k: s.status, v: statusLabels[d.status][lang] },
+  d.status && { k: s.status, v: statusLabels[d.status][lang] },
   d.year && { k: s.year, v: String(d.year) },
 ].filter(Boolean) as { k: string; v: string }[];
 const jsonLd = {

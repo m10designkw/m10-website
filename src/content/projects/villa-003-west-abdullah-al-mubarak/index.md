@@ -1,0 +1,30 @@
+---
+title_ar: "فيلا كلاسيكية على زاوية في غرب عبدالله المبارك"
+title_en: "Classic corner villa in West Abdullah Al-Mubarak"
+slug: villa-003-west-abdullah-al-mubarak
+number: "003"
+type: villa
+area_ar: "غرب عبدالله المبارك"
+area_en: "West Abdullah Al-Mubarak"
+country_ar: "الكويت"
+country_en: "Kuwait"
+year:
+status:
+plot_m2: 400
+floors:
+cover: ./villa-003-west-abdullah-al-mubarak-01-2000.webp
+cover_alt_ar: "واجهة فيلا كلاسيكية بيضاء على زاوية مع حديقة أمامية"
+cover_alt_en: "White classic corner villa with a front garden"
+gallery:
+  - file: ./villa-003-west-abdullah-al-mubarak-02-2000.webp
+    alt_ar: "الفيلا ليلاً مع إضاءة الواجهة"
+    alt_en: "The villa at night with facade lighting"
+  - file: ./villa-003-west-abdullah-al-mubarak-03-2000.webp
+    alt_ar: "الواجهة الأمامية مع الشرفات المزروعة"
+    alt_en: "Front elevation with planted terraces"
+featured: false
+order: 120
+client_consent: true
+draft: false
+---
+
