@@ -1,0 +1,18 @@
+---
+title_ar: مخطط الأسقف الجبسية والإضاءة
+title_en: Gypsum ceilings and lighting plan
+order: 4
+status: live
+summary_ar: مخطط واحد لكل الأسقف وفتحات التكييف ونقاط الإضاءة، يشتغل عليه الديكور والكهربائي وشركة التكييف عشان تقل الأخطاء.
+summary_en: One plan for every ceiling, AC opening and lighting point, so the decorator, electrician and AC contractor all work from the same drawing.
+deliverables_ar:
+  - مخطط الأسقف
+  - مخطط نقاط الإضاءة حسب النوع
+  - مخطط فتحات التكييف
+  - جدول كميات الإضاءة حسب النوع
+deliverables_en:
+  - Ceiling plan
+  - Lighting points by type
+  - AC openings plan
+  - Lighting quantity schedule by type
+---

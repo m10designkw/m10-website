@@ -1,0 +1,57 @@
+{
+  "name_ar": "استوديو إم ١٠ للتصميم",
+  "name_en": "M10 Design Studio",
+  "founded": 2012,
+  "stats": [
+    {
+      "value": "+١٤٧",
+      "value_en": "147+",
+      "label_ar": "مشروع أنجزناه في الكويت",
+      "label_en": "projects completed in Kuwait"
+    },
+    {
+      "value": "+٢٦٦",
+      "value_en": "266+",
+      "label_ar": "مشروع أنجزناه في الخليج",
+      "label_en": "projects completed across the Gulf"
+    }
+  ],
+  "whatsapp": "96599911944",
+  "phone_display": "+965 9991 1944",
+  "email": "info@m10designkw.com",
+  "instagram": "m10_design",
+  "service_area_ar": "الكويت ودول الخليج",
+  "service_area_en": "Kuwait and the GCC",
+  "hours_ar": "",
+  "hours_en": "",
+  "partners": [
+    {
+      "name_ar": "م. فهد المتن",
+      "name_en": "Arch. Fahad Al Maten",
+      "bio_ar": "مهندس معماري، تخرج من جامعة الكويت عام ٢٠١٣. خبرته في تصميم الفلل والمجمعات السكنية والمباني التجارية، واشتغل في مكاتب بالكويت والولايات المتحدة.",
+      "bio_en": "Architect, Kuwait University (2013). Experience in villas, residential complexes and commercial buildings, with firms in Kuwait and the United States."
+    },
+    {
+      "name_ar": "م. عبدالمحسن الريش",
+      "name_en": "Arch. Abdulmohsen Alreesh",
+      "bio_ar": "مهندس معماري، تخرج من جامعة أريزونا عام ٢٠١٣. خبرته في تصميم الفلل والمباني الطبية، واشتغل في شركات ومكاتب بالكويت والمملكة المتحدة والولايات المتحدة.",
+      "bio_en": "Architect, University of Arizona (2013). Experience in villas and medical buildings, with firms in Kuwait, the United Kingdom and the United States."
+    }
+  ],
+  "countries_ar": [
+    "الكويت",
+    "السعودية",
+    "الإمارات",
+    "قطر",
+    "عُمان",
+    "البوسنة"
+  ],
+  "countries_en": [
+    "Kuwait",
+    "Saudi Arabia",
+    "UAE",
+    "Qatar",
+    "Oman",
+    "Bosnia"
+  ]
+}

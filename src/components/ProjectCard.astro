@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { projectImage } from '../lib/images';
+import { type Lang, lp, t } from '../lib/site';
+
+interface Props { lang: Lang; project: CollectionEntry<'projects'>; eager?: boolean }
+const { lang, project, eager = false } = Astro.props;
+const d = project.data;
+const s = t[lang];
+const img = projectImage(project.id, d.cover);
+const title = lang === 'ar' ? d.title_ar : d.title_en;
+const area = lang === 'ar' ? d.area_ar : d.area_en;
+---
+<a class="card" href={lp(lang, `/projects/${project.id}/`)} data-type={d.type}>
+  <div class="card-img">
+    {img && (
+      <img
+        src={img.src}
+        srcset={img.srcset}
+        sizes="(min-width: 960px) 30vw, (min-width: 600px) 45vw, 92vw"
+        alt={lang === 'ar' ? d.cover_alt_ar : d.cover_alt_en}
+        width="1200"
+        height="800"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    )}
+  </div>
+  <div class="card-meta">
+    <h3>{title}</h3>
+    <p>
+      {area}
+      {d.plot_m2 && <span class="dot"> · </span>}
+      {d.plot_m2 && <span>{d.plot_m2.toLocaleString(lang === 'ar' ? 'ar-KW' : 'en-US')} {s.sqm}</span>}
+    </p>
+  </div>
+</a>

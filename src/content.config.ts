@@ -1,0 +1,56 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const imageItem = z.object({
+  file: z.string(), // e.g. ./079-02-2000.webp (the 1200 and 600 versions sit beside it)
+  alt_ar: z.string(),
+  alt_en: z.string(),
+});
+
+const projects = defineCollection({
+  loader: glob({
+    pattern: '*/index.md',
+    base: './src/content/projects',
+    generateId: ({ entry }) => entry.split('/')[0],
+  }),
+  schema: z.object({
+    title_ar: z.string(),
+    title_en: z.string(),
+    slug: z.string(),
+    number: z.string().optional(), // studio project number, e.g. "079"
+    type: z.enum(['villa', 'interior', 'renovation', 'inspect']),
+    area_ar: z.string(),
+    area_en: z.string(),
+    country_ar: z.string().optional(),
+    country_en: z.string().optional(),
+    year: z.number().nullable().optional(),
+    status: z.enum(['design', 'under-construction', 'built']).default('design'),
+    plot_m2: z.number().nullable().optional(),
+    floors: z.number().nullable().optional(),
+    cover: z.string(),
+    cover_alt_ar: z.string(),
+    cover_alt_en: z.string(),
+    gallery: z.array(imageItem).default([]),
+    video: z.string().url().optional(), // YouTube link
+    featured: z.boolean().default(false),
+    order: z.number().default(100),
+    client_consent: z.boolean().default(false),
+    draft: z.boolean().default(true),
+  }),
+});
+
+const services = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/services' }),
+  schema: z.object({
+    title_ar: z.string(),
+    title_en: z.string(),
+    order: z.number(),
+    status: z.enum(['live', 'soon', 'hidden']).default('live'),
+    summary_ar: z.string(),
+    summary_en: z.string(),
+    deliverables_ar: z.array(z.string()).default([]),
+    deliverables_en: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { projects, services };

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { lp } from '../lib/site';
+---
+<Base lang="ar" path="/404/" title="الصفحة غير موجودة" description="الصفحة المطلوبة غير موجودة.">
+  <section class="section page-top">
+    <div class="wrap narrow">
+      <h1>الصفحة غير موجودة</h1>
+      <p class="lead">يمكن الرابط تغير. تقدر ترجع للرئيسية أو تشوف مشاريعنا.</p>
+      <p><a class="btn btn-ghost" href={lp('ar', '/')}>الرئيسية</a> <a class="btn btn-ghost" href={lp('ar', '/projects/')}>مشاريعنا</a></p>
+    </div>
+  </section>
+</Base>

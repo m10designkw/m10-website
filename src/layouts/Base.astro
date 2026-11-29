@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import { type Lang, site, u, waMessages } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  /** Language-neutral path of this page, e.g. "/projects/" */
+  path: string;
+  title: string;
+  description: string;
+  image?: string;
+  waMessage?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { lang, path, title, description, image, waMessage = waMessages.general, jsonLd } = Astro.props;
+const siteUrl = Astro.site ?? new URL('https://www.m10designkw.com');
+const abs = (p: string) => new URL(u(p), siteUrl).toString();
+const arUrl = abs(path);
+const enUrl = abs(`/en${path}`);
+const canonical = lang === 'ar' ? arUrl : enUrl;
+const ogImage = image ? new URL(image, siteUrl).toString() : abs('/og-default.png');
+const fullTitle = path === '/' ? title : `${title} | ${lang === 'ar' ? site.name_ar : site.name_en}`;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name_en,
+  alternateName: site.name_ar,
+  url: abs('/'),
+  logo: abs('/brand/logo-icon.svg'),
+  image: abs('/og-default.png'),
+  telephone: `+${site.whatsapp}`,
+  email: site.email,
+  foundingDate: String(site.founded),
+  areaServed: site.countries_en,
+  sameAs: [`https://www.instagram.com/${site.instagram}/`],
+};
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Fonts lang={lang} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ar" href={arUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={arUrl} />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name_en} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_KW' : 'en_US'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'ar' ? 'انتقل للمحتوى' : 'Skip to content'}</a>
+    <Header lang={lang} path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <WhatsAppFab lang={lang} message={waMessage} />
+  </body>
+</html>
